@@ -1,0 +1,79 @@
+>> %contoh 1.1
+>> % p(t) = t^2-2t+1
+>> % definisikan polynomial, hitung akar" polynomialnya, hitung nilai plynomial untuk =1
+>> p = [1 -2 1]
+
+p = 1×3
+     1     -2     1
+
+>> r = roots(p)
+
+r = 2×1
+     1
+     1
+
+>> pvalue = polyval(p,1)
+
+pvalue =
+
+     0
+
+>> %contoh 1.2
+>> % P(t) = t^3+2t+6
+>> % ubahlah polynomial simbolik menjadi matriks polinomial, ubah kembali matriks polynomial simbolik
+>> syms t
+>> sym = t^3+2*t+6
+ 
+sym =
+ 
+t^3 + 2*t + 6
+ 
+>> poly = sym2poly(sym)
+
+poly = 1×4
+     1     0     2     6
+
+>> symagain = poly2sym(poly)
+ 
+symagain =
+ 
+x^3 + 2*x + 6
+ 
+>> % contoh 1.3
+>> % p(t) = 8^6=4t^5-2t^3+7t+2
+>> % ekstrak koefisien polynomial 
+>> syms t
+>> p = 8*t^6+4*t^5-2*t^3+7*t+2
+ 
+p =
+ 
+8*t^6 + 4*t^5 - 2*t^3 + 7*t + 2
+ 
+>> coeff = coeffs(p)
+ 
+coeff =
+ 
+[2, 7, -2, 4, 8]
+ 
+>> % contoh 1,4 
+>> % p(s) = (3s^2+2s=1)(s+4) = 3s^3+14s^2+9s+4
+>> p = [3 2 1]
+
+p = 1×3
+     3     2     1
+
+>> q = [1 4]
+
+q = 1×2
+     1     4
+
+>> n = conv(p,q)
+
+n = 1×4
+     3     14     9     4
+
+>> p_val= polyval(n,-5)
+
+p_val =
+
+   -66
